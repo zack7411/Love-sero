@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For SERO 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+/* Intro screen */
+#intro {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 10;
+}
+
+#intro h1 {
+  color: white;
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+
+#enterBtn {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+/* Main screen */
+#main {
+  display: none;
+  height: 100vh;
+  background: linear-gradient(-45deg, #ff4d6d, #7b2ff7, #ff758c, #f107a3);
+  background-size: 400% 400%;
+  animation: gradient 10s ease infinite;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+}
+
+@keyframes gradient {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+.card {
+  max-width: 700px;
+}
+
+h1 {
+  font-size: 55px;
+}
+
+#message {
+  font-size: 22px;
+  margin-top: 20px;
+  min-height: 60px;
+}
+
+button {
+  margin-top: 20px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+/* hearts */
+.heart {
+  position: absolute;
+  color: #ff2e63;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% {transform: translateY(100vh) scale(1);}
+  100% {transform: translateY(-10vh) scale(1.5);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO SCREEN -->
+<div id="intro">
+  <h1>💖 A message for SERO</h1>
+  <button id="enterBtn">Enter</button>
+</div>
+
+<!-- MAIN SCREEN -->
+<div id="main">
+  <div class="card">
+    <h1>Hi SERO 💖</h1>
+    <div id="message"></div>
+    <button onclick="showLove()">Tap me 💌</button>
+  </div>
+</div>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3b1b6b6d3a.mp3?filename=romantic-piano-ambient-110397.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let i = 0;
+
+const text = "SERO... I don't know how to say this perfectly, but you mean a lot to me. Every time I think about you, I feel calm and happy. I just want you to know... I love you 💖";
+
+function typeWriter() {
+  if (i < text.length) {
+    document.getElementById("message").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter, 50);
+  }
+}
+
+function showLove() {
+  document.getElementById("message").innerHTML = "";
+  i = 0;
+  typeWriter();
+}
+
+/* Intro button */
+document.getElementById("enterBtn").addEventListener("click", function () {
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("main").style.display = "flex";
+
+  const music = document.getElementById("music");
+  music.play().catch(() => {
+    console.log("User interaction required for audio");
+  });
+});
+
+/* hearts */
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 10 + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 6000);
+}
+
+setInterval(createHeart, 250);
+</script>
+
+</body>
+</html>
